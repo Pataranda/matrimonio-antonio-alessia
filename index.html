@@ -235,16 +235,16 @@ function showStory(index){
   showStory(0);
 
 setInterval(() => {
-
+document.getElementById('children').addEventListener('change', function() {
+  const box = document.getElementById('childrenCountBox');
+  box.style.display = this.value === 'si' ? 'block' : 'none';
+});
   showStory(
     (currentStory + 1) % storySlides.length
   );
 
 },10000);
-  document.getElementById('children').addEventListener('change', function() {
-  const box = document.getElementById('childrenCountBox');
-  box.style.display = this.value === 'si' ? 'block' : 'none';
-});
+  
 </script>
 </body>
 </html>
