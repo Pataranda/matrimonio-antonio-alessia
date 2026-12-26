@@ -37,7 +37,15 @@
 }
 .dark{background:var(--green);color:#fff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 15px 45px #0002;color:var(--ink)}.card .pad{padding:26px}.dark .card{background:#ffffff0d;color:#fff;border:1px solid #ffffff18;text-align:center;padding:25px}.formbox{background:#313131;color:#ffffff;padding:34px;border-radius:28px}.formbox label{color:#ffffff !important;}.field{width:100%;padding:14px;border:1px solid #d9d2c4;border-radius:12px;margin:8px 0 18px;font:inherit}textarea.field{min-height:120px}.messages{display:grid;gap:14px}.message{padding:24px;border-radius:22px;background:#ffffff0d;border:1px solid #ffffff18}.status{margin-top:14px;padding:12px;border-radius:10px;display:none}.ok{display:block;background:#e7f4ea;color:#286238}.err{display:block;background:#fde8e8;color:#8f2323}footer{background:var(--dark);color:#fff;text-align:center;padding:55px 20px}@media(max-width:760px){.nav .links{display:none}.count{grid-template-columns:repeat(2,1fr)}.grid2,.cards{grid-template-columns:1fr}.hero{padding:100px 20px 50px}.section{padding:65px 20px}}
     </style>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>
+document.getElementById('children').addEventListener('change', function() {
+  const box = document.getElementById('childrenCountBox');
+
+  box.style.display = this.value === 'si' ? 'block' : 'none';
+});
+
+      
+    </script>
   </head>
 <body>
     <nav class="nav"><div>A · A</div><div class="links"><a href="#storia">La nostra storia</a><a href="#programma">Il giorno</a><a href="#luoghi">Dove</a><a href="#guestbook">Guestbook</a><a href="#rsvp">Conferma</a></div></nav>
@@ -122,7 +130,20 @@
   <button class="btn">Lascia il messaggio</button><div id="guestbookStatus" class="status"></div></form><div id="messages" class="messages"></div></div></div>
 </section>
 <section id="rsvp" class="section"><div class="wrap grid2"><div>
-  <div class="eyebrow" style="color:#9d8756">29 maggio 2027</div><h2 style="font-size:48px">Ci sarai?</h2><p>Conferma la partecipazione e indicaci eventuali esigenze alimentari.</p></div><form id="rsvpForm" class="formbox" style="box-shadow:0 15px 45px #0002"><label>Nome e cognome</label><input class="field" name="name" required><label>Parteciperai?</label><select class="field" name="attendance"><option value="si">Sì, con piacere</option><option value="no">Non potrò partecipare</option></select><label>Numero di persone</label><select class="field" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><label>Allergie, intolleranze o messaggio</label><textarea class="field" name="notes"></textarea>
+  <div class="eyebrow" style="color:#9d8756">29 maggio 2027</div><h2 style="font-size:48px">Ci sarai?</h2><p>Conferma la partecipazione e indicaci eventuali esigenze alimentari.</p></div><form id="rsvpForm" class="formbox" style="box-shadow:0 15px 45px #0002"><label>Nome e cognome</label><input class="field" name="name" required><label>Parteciperai?</label><select class="field" name="attendance"><option value="si">Sì, con piacere</option><option value="no">Non potrò partecipare</option></select><label>Numero di persone</label><select class="field" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><label>Ci saranno bambini?</label>
+<select class="field" name="children" id="children">
+  <option value="no">No</option>
+  <option value="si">Sì</option>
+</select>
+
+<div id="childrenCountBox" style="display:none;">
+  <label>Quanti bambini?</label>
+  <select class="field" name="childrenCount" id="childrenCount">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+  </select>
+</div><label>Allergie, intolleranze o messaggio</label><textarea class="field" name="notes"></textarea>
   <div class="cf-turnstile" style="margin-bottom:20px;" data-sitekey="0x4AAAAAAE44CyKv1vOCTnD4"></div>
   <button class="btn">Invia conferma</button><div id="rsvpStatus" class="status"></div></form></div>
 </section>
