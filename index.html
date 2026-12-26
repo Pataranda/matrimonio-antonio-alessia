@@ -37,15 +37,7 @@
 }
 .dark{background:var(--green);color:#fff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 15px 45px #0002;color:var(--ink)}.card .pad{padding:26px}.dark .card{background:#ffffff0d;color:#fff;border:1px solid #ffffff18;text-align:center;padding:25px}.formbox{background:#313131;color:#ffffff;padding:34px;border-radius:28px}.formbox label{color:#ffffff !important;}.field{width:100%;padding:14px;border:1px solid #d9d2c4;border-radius:12px;margin:8px 0 18px;font:inherit}textarea.field{min-height:120px}.messages{display:grid;gap:14px}.message{padding:24px;border-radius:22px;background:#ffffff0d;border:1px solid #ffffff18}.status{margin-top:14px;padding:12px;border-radius:10px;display:none}.ok{display:block;background:#e7f4ea;color:#286238}.err{display:block;background:#fde8e8;color:#8f2323}footer{background:var(--dark);color:#fff;text-align:center;padding:55px 20px}@media(max-width:760px){.nav .links{display:none}.count{grid-template-columns:repeat(2,1fr)}.grid2,.cards{grid-template-columns:1fr}.hero{padding:100px 20px 50px}.section{padding:65px 20px}}
     </style>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>
-document.getElementById('children').addEventListener('change', function() {
-  const box = document.getElementById('childrenCountBox');
-
-  box.style.display = this.value === 'si' ? 'block' : 'none';
-});
-
-      
-    </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
 <body>
     <nav class="nav"><div>A · A</div><div class="links"><a href="#storia">La nostra storia</a><a href="#programma">Il giorno</a><a href="#luoghi">Dove</a><a href="#guestbook">Guestbook</a><a href="#rsvp">Conferma</a></div></nav>
@@ -249,7 +241,10 @@ setInterval(() => {
   );
 
 },10000);
-  
+  document.getElementById('children').addEventListener('change', function() {
+  const box = document.getElementById('childrenCountBox');
+  box.style.display = this.value === 'si' ? 'block' : 'none';
+});
 </script>
 </body>
 </html>
